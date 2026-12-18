@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081228">
+<title>圣诞快乐 🎄</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;overflow:hidden;color:#fff;position:relative;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    background:radial-gradient(120% 90% at 50% -10%,#1c3168 0%,#0d1836 45%,#050812 100%);
+  }
+  /* 极光光晕 */
+  body::before{
+    content:"";position:fixed;inset:-22%;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(38% 32% at 18% 14%,rgba(64,224,208,.20),transparent 62%),
+      radial-gradient(34% 30% at 84% 20%,rgba(167,139,250,.24),transparent 62%),
+      radial-gradient(48% 38% at 52% 106%,rgba(47,191,113,.16),transparent 62%);
+    filter:blur(14px);
+    animation:aurora 18s ease-in-out infinite alternate;
+  }
+  @keyframes aurora{
+    from{transform:translate3d(-2%,-1%,0) scale(1.02)}
+    to{transform:translate3d(2%,1.6%,0) scale(1.07)}
+  }
+  #snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+  .ground{position:fixed;left:0;right:0;bottom:0;z-index:1;width:100%;height:min(26vh,200px);
+    pointer-events:none;opacity:.9}
+  main{
+    position:relative;z-index:3;min-height:100dvh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:18px 18px 30px;text-align:center;gap:7px;
+  }
+  /* 倒计时 */
+  .countdown{
+    display:flex;align-items:center;gap:7px;font-size:12px;color:#d6e0ff;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px);
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  .cd-label{opacity:.75;letter-spacing:.5px}
+  .cd-cell{display:inline-flex;align-items:baseline;gap:2px}
+  .cd-cell b{font-size:14px;color:#ffd166;font-variant-numeric:tabular-nums;font-weight:800}
+  .cd-cell i{font-style:normal;font-size:10px;opacity:.65}
+  .cd-xmas{letter-spacing:1px;color:#ffe6a3;font-weight:700}
+  /* 标题 */
+  h1{
+    margin:2px 0 0;padding-left:5px;font-size:clamp(36px,10.5vw,62px);letter-spacing:5px;
+    font-weight:800;line-height:1.12;
+    background:linear-gradient(100deg,#fff3c4 0%,#ffd166 22%,#fffbe8 42%,#ffb347 62%,#ffd166 82%,#fff3c4 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 6s linear infinite;
+    filter:drop-shadow(0 6px 28px rgba(255,190,80,.35));
+  }
+  @keyframes shine{0%{background-position:0% 0}100%{background-position:220% 0}}
+  .sub{margin:0;color:#c9d4f7;font-size:15px;letter-spacing:.5px}
+  #name{color:#ffd166;font-weight:700}
+  /* 圣诞树 */
+  .tree-wrap{
+    width:min(50vw,200px);cursor:pointer;user-select:none;margin-top:2px;
+    filter:drop-shadow(0 14px 34px rgba(0,0,0,.5));
+    transition:transform .2s,filter .4s;
+  }
+  .tree-wrap:active{transform:scale(.96)}
+  .tree-wrap.party{filter:drop-shadow(0 14px 40px rgba(255,209,102,.45))}
+  .tree{display:block;width:100%;height:auto;overflow:visible}
+  .orn{
+    animation:tw 1.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center;
+    filter:drop-shadow(0 0 5px rgba(255,230,170,.85));
+  }
+  .party .orn{animation-duration:.5s}
+  @keyframes tw{0%,100%{opacity:.4;transform:scale(.86)}50%{opacity:1;transform:scale(1.16)}}
+  .star{
+    animation:pulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center;
+    filter:drop-shadow(0 0 10px rgba(255,215,120,1));
+  }
+  .party .star{animation-duration:.7s}
+  @keyframes pulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(3deg)}}
+  /* 礼物按钮 */
+  .gift{
+    margin-top:4px;font-size:18px;font-weight:800;letter-spacing:1px;padding:14px 32px;
+    border-radius:999px;border:none;cursor:pointer;color:#3a1d00;
+    background:linear-gradient(180deg,#ffe9ad,#ffc060 55%,#ffab3d);
+    box-shadow:0 10px 26px rgba(255,170,60,.42),inset 0 1px 0 rgba(255,255,255,.8),
+               inset 0 -2px 6px rgba(180,100,0,.25);
+    transition:transform .15s,box-shadow .25s;
+  }
+  .gift:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 34px rgba(255,170,60,.55),inset 0 1px 0 rgba(255,255,255,.8),
+               inset 0 -2px 6px rgba(180,100,0,.25);
+  }
+  .gift:active{transform:scale(.96)}
+  /* 工具按钮 */
+  .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:3px}
+  .tools button{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+    color:#e8edff;font-size:13px;padding:8px 13px;border-radius:999px;cursor:pointer;
+    backdrop-filter:blur(8px);transition:background .2s,transform .12s,border-color .2s;
+  }
+  .tools button:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32)}
+  .tools button:active{transform:scale(.95)}
+  .tools button.on{
+    background:rgba(255,209,102,.20);border-color:rgba(255,209,102,.55);color:#ffe6a3;
+  }
+  .hint{
+    position:fixed;bottom:9px;left:0;right:0;text-align:center;font-size:11px;
+    color:rgba(255,255,255,.42);z-index:3;pointer-events:none;padding:0 12px;letter-spacing:.4px;
+  }
+  /* 贺卡弹窗 */
+  .modal{
+    position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
+    padding:24px;background:rgba(3,6,14,.62);backdrop-filter:blur(9px);
+    opacity:0;pointer-events:none;transition:opacity .3s;
+  }
+  .modal.show{opacity:1;pointer-events:auto}
+  .card{
+    width:min(380px,100%);background:linear-gradient(160deg,#fffdf6,#fff0c9 70%,#ffe6b0);
+    color:#3c2a12;border-radius:22px;padding:34px 24px 22px;text-align:center;position:relative;
+    box-shadow:0 26px 70px rgba(0,0,0,.58),inset 0 0 0 1px rgba(255,255,255,.75);
+    transform:translateY(24px) scale(.93);
+    transition:transform .42s cubic-bezier(.2,.9,.3,1.25);
+  }
+  .modal.show .card{transform:none}
+  .card::before{
+    content:"";position:absolute;inset:8px;border:1.5px dashed rgba(184,134,11,.45);
+    border-radius:16px;pointer-events:none;
+  }
+  .card::after{
+    content:"❄";position:absolute;top:-17px;left:50%;transform:translateX(-50%);
+    width:36px;height:36px;border-radius:50%;
+    background:linear-gradient(180deg,#fff6d8,#ffd166);
+    color:#a8741a;font-size:18px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .card-hello{font-size:13px;color:#b8860b;font-weight:700;letter-spacing:2px;margin:2px 0 2px}
+  .card-top{font-size:17px;letter-spacing:1px;color:#1f7a45;font-weight:800;margin:0 0 10px}
+  .card-divider{
+    display:flex;align-items:center;justify-content:center;gap:8px;color:#c9a054;
+    font-size:11px;margin:2px 0 8px;letter-spacing:2px;
+  }
+  .card-divider::before,.card-divider::after{
+    content:"";height:1px;flex:1;max-width:70px;
+    background:linear-gradient(90deg,transparent,rgba(184,134,11,.55));
+  }
+  .card-divider::after{background:linear-gradient(90deg,rgba(184,134,11,.55),transparent)}
+  .card-text{white-space:pre-line;line-height:1.9;font-size:15px;margin:4px 2px 12px;text-align:left}
+  .sign{text-align:right;color:#8a6a2f;font-size:14px;margin-bottom:16px;
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:15px}
+  .card button{
+    border:none;border-radius:999px;padding:11px 28px;font-size:15px;font-weight:700;
+    color:#fff;cursor:pointer;background:linear-gradient(180deg,#34c97a,#167a44);
+    box-shadow:0 9px 22px rgba(47,191,113,.42),inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .12s;
+  }
+  .card button:active{transform:scale(.96)}
+  .toast{
+    position:fixed;left:50%;bottom:46px;transform:translate(-50%,12px);z-index:20;
+    background:rgba(20,26,48,.94);border:1px solid rgba(255,255,255,.18);color:#fff;
+    padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;max-width:86vw;text-align:center;
+    box-shadow:0 10px 26px rgba(0,0,0,.4);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-height:640px){
+    .tree-wrap{width:min(40vw,158px)}
+    h1{font-size:34px}
+    main{gap:4px;padding-top:12px}
+    .gift{padding:12px 26px;font-size:16px}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<svg class="ground" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dbe7ff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#8fb2ff" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8ff" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#b9d0ff" stop-opacity=".06"/>
+    </linearGradient>
+  </defs>
+  <path d="M0,150 C220,108 360,176 560,150 C760,124 900,182 1120,144 C1280,118 1360,140 1440,128 L1440,220 L0,220 Z" fill="url(#hillA)"/>
+  <path d="M0,190 C240,150 420,202 680,176 C920,150 1120,206 1440,170 L1440,220 L0,220 Z" fill="url(#hillB)"/>
+</svg>
+
+<main>
+  <div class="countdown" id="countdown">
+    <span class="cd-label">距离圣诞</span>
+    <span class="cd-cell"><b id="cdD">-</b><i>天</i></span>
+    <span class="cd-cell"><b id="cdH">--</b><i>时</i></span>
+    <span class="cd-cell"><b id="cdM">--</b><i>分</i></span>
+    <span class="cd-cell"><b id="cdS">--</b><i>秒</i></span>
+  </div>
+
+  <h1>圣诞快乐</h1>
+  <p class="sub">致 <span id="name">亲爱的朋友</span></p>
+
+  <div class="tree-wrap" id="treeWrap" title="点我切换灯光">
+    <svg class="tree" viewBox="0 0 220 290" aria-hidden="true">
+      <defs>
+        <linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3fd68a"/><stop offset="1" stop-color="#0f6b3a"/>
+        </linearGradient>
+        <linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2bb872"/><stop offset="1" stop-color="#0b5a30"/>
+        </linearGradient>
+        <linearGradient id="tg3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#26a566"/><stop offset="1" stop-color="#084d28"/>
+        </linearGradient>
+        <radialGradient id="starG" cx="50%" cy="40%" r="60%">
+          <stop offset="0" stop-color="#fffbe0"/><stop offset=".6" stop-color="#ffd166"/>
+          <stop offset="1" stop-color="#ff9f43"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="110" cy="277" rx="88" ry="9" fill="rgba(255,255,255,.14)"/>
+      <rect x="100" y="244" width="20" height="30" rx="3" fill="#6b3f1f"/>
+      <polygon points="110,50 158,128 62,128" fill="url(#tg1)"/>
+      <polygon points="110,95 178,188 42,188" fill="url(#tg2)"/>
+      <polygon points="110,140 200,248 20,248" fill="url(#tg3)"/>
+      <!-- 雪帽 -->
+      <path d="M64,128 Q86,135 110,129 Q134,135 156,128" fill="none" stroke="#eaf6ff"
+            stroke-width="4.5" stroke-linecap="round" opacity=".88"/>
+      <path d="M44,188 Q77,197 110,190 Q143,197 176,188" fill="none" stroke="#eaf6ff"
+            stroke-width="5" stroke-linecap="round" opacity=".82"/>
+      <path d="M24,248 Q67,259 110,250 Q153,259 196,248" fill="none" stroke="#eaf6ff"
+            stroke-width="5.5" stroke-linecap="round" opacity=".76"/>
+      <!-- 星星 -->
+      <polygon class="star"
+        points="110,4 116.47,21.1 134.73,21.97 120.46,33.4 125.28,51.03 110,41 94.72,51.03 99.54,33.4 85.27,21.97 103.53,21.1"
+        fill="url(#starG)"/>
+      <!-- 彩灯 -->
+      <circle class="orn" cx="110" cy="82" r="5.2" fill="#ff6b6b" style="animation-delay:0s"/>
+      <circle class="orn" cx="88" cy="114" r="5.2" fill="#ffd166" style="animation-delay:-.4s"/>
+      <circle class="orn" cx="132" cy="116" r="5.2" fill="#6ee7ff" style="animation-delay:-.8s"/>
+      <circle class="orn" cx="110" cy="150" r="5.8" fill="#ff6b6b" style="animation-delay:-1.2s"/>
+      <circle class="orn" cx="72" cy="176" r="5.2" fill="#ffd166" style="animation-delay:-.2s"/>
+      <circle class="orn" cx="148" cy="174" r="5.2" fill="#6ee7ff" style="animation-delay:-.6s"/>
+      <circle class="orn" cx="110" cy="206" r="5.8" fill="#ffd166" style="animation-delay:-1s"/>
+      <circle class="orn" cx="64" cy="228" r="5.2" fill="#ff6b6b" style="animation-delay:-.9s"/>
+      <circle class="orn" cx="156" cy="226" r="5.2" fill="#ffd166" style="animation-delay:-.3s"/>
+      <circle class="orn" cx="110" cy="236" r="5.2" fill="#6ee7ff" style="animation-delay:-1.5s"/>
+    </svg>
+  </div>
+
+  <button class="gift" id="giftBtn">🎁 点我拆礼物</button>
+
+  <div class="tools">
+    <button id="musicBtn">🎵 圣诞歌</button>
+    <button id="editBtn">✎ 写名字</button>
+    <button id="shareBtn">🔗 分享祝福</button>
+  </div>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="card">
+    <div class="card-hello" id="cardHello">致 亲爱的朋友</div>
+    <div class="card-top">🎄 Merry Christmas 🎄</div>
+    <div class="card-divider">✦ 2026 · 12 · 25 ✦</div>
+    <p class="card-text" id="cardText"></p>
+    <div class="sign" id="sign">—— 你的朋友</div>
+    <button id="closeBtn">收下祝福</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<p class="hint">轻点屏幕撒雪花 ❄️ · 点圣诞树切换灯效 ✨</p>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ================= canvas ================= */
+  var canvas = $('#snow'), ctx = canvas.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  var flakes = [], stars = [], bursts = [], shooters = [];
+
+  function applySize() {
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function resize() {
+    var ow = W, oh = H;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    applySize();
+    if (ow && oh) {
+      var sx = W / ow, sy = H / oh;
+      for (var i = 0; i < flakes.length; i++) {
+        flakes[i].x *= sx; flakes[i].y *= sy;
+      }
+    }
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var flakeCount = Math.round(Math.min(170, Math.max(70, W * H / 9000)));
+  for (var fi = 0; fi < flakeCount; fi++) {
+    var fr = Math.random() * 2.6 + 0.6;
+    flakes.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: fr,
+      sp: fr * 0.35 + 0.22,
+      drift: Math.random() * 0.44 - 0.22,
+      ph: Math.random() * Math.PI * 2,
+      a: Math.random() * 0.55 + 0.3
+    });
+  }
+  for (var si = 0; si < 90; si++) {
+    stars.push({
+      x: Math.random(), y: Math.random() * 0.75,
+      r: Math.random() * 1.15 + 0.3,
+      ph: Math.random() * Math.PI * 2,
+      sp: Math.random() * 1.5 + 0.5
+    });
+  }
+
+  function spawnShooter() {
+    var fromLeft = Math.random() < 0.5;
+    shooters.push({
+      x: fromLeft ? Math.random() * W * 0.5 : W - Math.random() * W * 0.5,
+      y: Math.random() * H * 0.32,
+      vx: (fromLeft ? 1 : -1) * (Math.random() * 3 + 4),
+      vy: Math.random() * 1.5 + 1.8,
+      life: 1
+    });
+  }
+
+  function burst(x, y, n, colors) {
+    colors = colors || ['#ffd166', '#ff6b6b', '#4ecdc4', '#ffffff', '#a78bfa'];
+    for (var i = 0; i < n; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var sp = Math.random() * 4.5 + 1;
+      bursts.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 1.5,
+        r: Math.random() * 2.5 + 1, life: 1,
+        color: colors[(Math.random() * colors.length) | 0]
+      });
+    }
+  }
+
+  function frame(now) {
+    var t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+
+    /* 星空闪烁 */
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var a = 0.32 + 0.48 * Math.abs(Math.sin(t * s.sp + s.ph));
+      ctx.beginPath();
+      ctx.arc(s.x * W, s.y * H, s.r, 0, 6.2832);
+      ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
+      ctx.fill();
+    }
+
+    /* 偶尔流星 */
+    if (Math.random() < 0.003) spawnShooter();
+    for (var q = shooters.length - 1; q >= 0; q--) {
+      var sh = shooters[q];
+      sh.x += sh.vx; sh.y += sh.vy; sh.life -= 0.014;
+      if (sh.life <= 0 || sh.x < -60 || sh.x > W + 60 || sh.y > H) {
+        shooters.splice(q, 1); continue;
+      }
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = 'rgba(255,255,255,' + Math.max(0, sh.life).toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.moveTo(sh.x, sh.y);
+      ctx.lineTo(sh.x - sh.vx * 9, sh.y - sh.vy * 9);
+      ctx.stroke();
+    }
+
+    /* 雪 */
+    for (var k = 0; k < flakes.length; k++) {
+      var f = flakes[k];
+      f.y += f.sp;
+      f.x += Math.sin(t * 0.7 + f.ph) * 0.35 + f.drift;
+      if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+      if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
+      if (f.r > 2.4) {
+        ctx.shadowBlur = 6;
+        ctx.shadowColor = 'rgba(255,255,255,.5)';
+      }
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a.toFixed(3) + ')';
+      ctx.fill();
+      if (f.r > 2.4) { ctx.shadowBlur = 0; }
+    }
+
+    /* 点击礼花 */
+    for (var b = bursts.length - 1; b >= 0; b--) {
+      var p = bursts[b];
+      p.vy += 0.09; p.x += p.vx; p.y += p.vy;
+      p.vx *= 0.995; p.life -= 0.011;
+      if (p.life <= 0 || p.y > H + 20) { bursts.splice(b, 1); continue; }
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  window.addEventListener('pointerdown', function (e) {
+    burst(e.clientX, e.clientY, 10);
+  }, { passive: true });
+
+  /* ================= 倒计时 ================= */
+  var cd = $('#countdown');
+  var isXmas = false;
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function updateCountdown() {
+    if (isXmas) return;
+    var now = new Date();
+    var y = now.getFullYear();
+    var d25 = new Date(y, 11, 25, 0, 0, 0);
+    var d26 = new Date(y, 11, 26, 0, 0, 0);
+    if (now >= d25 && now < d26) {
+      isXmas = true;
+      cd.innerHTML = '<span class="cd-xmas">🎄 今天就是圣诞节！</span>';
+      return;
+    }
+    var target = now >= d26 ? new Date(y + 1, 11, 25, 0, 0, 0) : d25;
+    var diff = target - now;
+    $('#cdD').textContent = Math.floor(diff / 86400000);
+    $('#cdH').textContent = pad2(Math.floor(diff / 3600000) % 24);
+    $('#cdM').textContent = pad2(Math.floor(diff / 60000) % 60);
+    $('#cdS').textContent = pad2(Math.floor(diff / 1000) % 60);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ================= 个性化 ================= */
+  var params = new URLSearchParams(location.search);
+  var name = (params.get('to') || '').trim().slice(0, 20) || '亲爱的朋友';
+  var from = (params.get('from') || '').trim().slice(0, 20) || '你的朋友';
+  var DEFAULT_NAME = '亲爱的朋友', DEFAULT_FROM = '你的朋友';
+  var nameEl = $('#name'), cardText = $('#cardText'), signEl = $('#sign'), cardHello = $('#cardHello');
+
+  function render() {
+    nameEl.textContent = name;
+    document.title = '圣诞快乐 · ' + name;
+    cardHello.textContent = '致 ' + name;
+    cardText.textContent = name + '：\n\n愿这个冬天，有暖暖的阳光、甜甜的热可可，\n还有数不清的好运和惊喜。\n圣诞快乐，新的一年也要闪闪发光呀！';
+    signEl.textContent = '—— ' + from;
+  }
+  render();
+
+  function syncUrl() {
+    try {
+      var u = new URL(location.href);
+      if (name === DEFAULT_NAME) u.searchParams.delete('to'); else u.searchParams.set('to', name);
+      if (from === DEFAULT_FROM) u.searchParams.delete('from'); else u.searchParams.set('from', from);
+      history.replaceState(null, '', u.toString());
+    } catch (e) { /* 忽略 */ }
+  }
+
+  /* ================= 贺卡 / 礼物 ================= */
+  var modal = $('#modal');
+  var giftBtn = $('#giftBtn');
+  giftBtn.addEventListener('click', function () {
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+    var r = giftBtn.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 46,
+      ['#ffd166', '#ff6b6b', '#2fbf71', '#ffffff']);
+    setTimeout(function () {
+      burst(W / 2, H * 0.35, 42, ['#ffd166', '#ff6b6b', '#4ecdc4', '#ffffff']);
+    }, 150);
+    if (!musicOn) startMusic();
+    chime();
+  });
+  $('#closeBtn').addEventListener('click', function () {
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+  });
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  });
+
+  /* ================= 树灯 ================= */
+  var treeWrap = $('#treeWrap');
+  treeWrap.addEventListener('click', function () {
+    treeWrap.classList.toggle('party');
+    var r = treeWrap.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height * 0.55, 24,
+      ['#ffd166', '#ff6b6b', '#4ecdc4', '#ffffff']);
+  });
+
+  /* ================= 提示 ================= */
+  var toastEl = $('#toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ================= 改名字 ================= */
+  $('#editBtn').addEventListener('click', function () {
+    var v = prompt('这份圣诞祝福要送给谁？（留空恢复默认）', name === DEFAULT_NAME ? '' : name);
+    if (v === null) return;
+    name = v.trim().slice(0, 20) || DEFAULT_NAME;
+    var f = prompt('署名写谁？（留空恢复默认）', from === DEFAULT_FROM ? '' : from);
+    if (f !== null) from = f.trim().slice(0, 20) || DEFAULT_FROM;
+    render();
+    syncUrl();
+    toast('已更新祝福 🎄');
+  });
+
+  /* ================= 分享 ================= */
+  $('#shareBtn').addEventListener('click', async function () {
+    if (location.protocol === 'file:') {
+      toast('本地文件链接别人打不开，直接把文件发给朋友吧');
+      return;
+    }
+    syncUrl();
+    var url = location.href;
+    var data = {
+      title: '圣诞快乐 · ' + name,
+      text: '🎄 ' + name + '，圣诞快乐！点开这份小礼物看看～',
+      url: url
+    };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+    } catch (e) { /* 用户取消或失败，继续复制 */ }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('链接已复制，发给朋友吧 🎁');
+    } catch (e) {
+      toast('复制失败，请手动复制地址栏链接');
+    }
+  });
+
+  /* ================= 音乐（Jingle Bells，多声部合成） ================= */
+  var actx = null, master = null, revSend = null, bellWave = null, noiseBuf = null;
+  var musicOn = false, musicTimer = null, loopBaseTime = 0, schedStep = 0, arpIdx = 0;
+  var BEAT = 0.45, STEP = BEAT * 0.5, STEPS = 60;
+  var musicBtn = $('#musicBtn');
+
+  var E4 = 329.63, G4 = 392.00, C4 = 261.63, D4 = 293.66, F4 = 349.23;
+  var melody = [
+    [E4, 1], [E4, 1], [E4, 2],
+    [E4, 1], [E4, 1], [E4, 2],
+    [E4, 1], [G4, 1], [C4, 1.5], [D4, 0.5], [E4, 4],
+    [F4, 1], [F4, 1], [F4, 1.5], [F4, 0.5], [F4, 1], [E4, 1], [E4, 1], [E4, 0.5], [E4, 0.5],
+    [D4, 1], [D4, 1], [E4, 1], [D4, 1], [G4, 2]
+  ];
+  var melodyAt = {};
+  (function () {
+    var beat = 0;
+    for (var i = 0; i < melody.length; i++) {
+      var ev = melody[i];
+      var st = Math.round(beat / 0.5);
+      if (!melodyAt[st]) melodyAt[st] = [];
+      melodyAt[st].push({ f: ev[0], beats: ev[1] });
+      beat += ev[1];
+    }
+  })();
+
+  var CHORDS = {
+    C: { bass: 65.41, arp: [261.63, 329.63, 392.00, 523.25], pad: [261.63, 329.63, 392.00] },
+    F: { bass: 87.31, arp: [261.63, 349.23, 440.00, 523.25], pad: [349.23, 440.00, 523.25] },
+    G: { bass: 98.00, arp: [246.94, 293.66, 392.00, 493.88], pad: [246.94, 293.66, 392.00] }
+  };
+  var chordSegments = [
+    { step: 0, name: 'C' }, { step: 16, name: 'C' }, { step: 24, name: 'C' },
+    { step: 32, name: 'F' }, { step: 40, name: 'F' }, { step: 44, name: 'C' },
+    { step: 48, name: 'G' }, { step: 56, name: 'C' }
+  ];
+  var padAt = {};
+  (function () {
+    for (var i = 0; i < chordSegments.length; i++) {
+      var seg = chordSegments[i];
+      var next = (i + 1 < chordSegments.length) ? chordSegments[i + 1].step : STEPS;
+      padAt[seg.step] = { chord: CHORDS[seg.name], dur: (next - seg.step) * STEP };
+    }
+  })();
+  function chordAt(step) {
+    var nm = 'C';
+    for (var i = 0; i < chordSegments.length; i++) {
+      if (chordSegments[i].step <= step) nm = chordSegments[i].name; else break;
+    }
+    return CHORDS[nm];
+  }
+
+  function makeImpulse(a, seconds, decay) {
+    var rate = a.sampleRate;
+    var len = Math.floor(rate * seconds);
+    var buf = a.createBuffer(2, len, rate);
+    for (var c = 0; c < 2; c++) {
+      var d = buf.getChannelData(c);
+      for (var i = 0; i < len; i++) {
+        var x = i / len;
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - x, decay);
+      }
+    }
+    return buf;
+  }
+
+  function setupAudio(a) {
+    master = a.createGain();
+    master.gain.value = 0.9;
+    master.connect(a.destination);
+
+    var conv = a.createConvolver();
+    conv.buffer = makeImpulse(a, 2.0, 2.6);
+    var wet = a.createGain();
+    wet.gain.value = 0.55;
+    conv.connect(wet);
+    wet.connect(master);
+
+    revSend = a.createGain();
+    revSend.gain.value = 0.4;
+    revSend.connect(conv);
+
+    bellWave = a.createPeriodicWave(
+      new Float32Array([0, 0, 0, 0, 0, 0, 0, 0]),
+      new Float32Array([0, 1, 0.5, 0.22, 0.12, 0.07, 0.04, 0.02])
+    );
+
+    noiseBuf = a.createBuffer(1, Math.floor(a.sampleRate * 0.25), a.sampleRate);
+    var nd = noiseBuf.getChannelData(0);
+    for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  }
+
+  function playBell(f, t, dur, vol) {
+    if (!actx) return;
+    var o = actx.createOscillator();
+    o.setPeriodicWave(bellWave);
+    o.frequency.value = f;
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(master);
+    g.connect(revSend);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  function playBass(f, t, dur) {
+    if (!actx) return;
+    var o = actx.createOscillator();
+    o.type = 'sine';
+    o.frequency.value = f;
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.085, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(master);
+    g.connect(revSend);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  function playPad(freqs, t, dur) {
+    if (!actx) return;
+    var attack = Math.min(0.25, dur * 0.2);
+    var hold = Math.max(attack + 0.02, dur * 0.8);
+    for (var i = 0; i < freqs.length; i++) {
+      var o = actx.createOscillator();
+      o.type = 'triangle';
+      o.frequency.value = freqs[i];
+      var g = actx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.018, t + attack);
+      g.gain.setValueAtTime(0.018, t + hold);
+      g.gain.linearRampToValueAtTime(0.0001, t + dur);
+      o.connect(g);
+      g.connect(master);
+      g.connect(revSend);
+      o.start(t);
+      o.stop(t + dur + 0.05);
+    }
+  }
+
+  function playSleigh(t, vol) {
+    if (!actx || !noiseBuf) return;
+    var src = actx.createBufferSource();
+    src.buffer = noiseBuf;
+    var hp = actx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 5200;
+    hp.Q.value = 0.7;
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(master);
+    g.connect(revSend);
+    src.start(t);
+    src.stop(t + 0.15);
+  }
+
+  function scheduleStep(step, t) {
+    var mel = melodyAt[step];
+    if (mel) {
+      for (var i = 0; i < mel.length; i++) {
+        var m = mel[i];
+        var dur = Math.max(0.35, m.beats * BEAT * 0.95);
+        playBell(m.f, t, dur, 0.13);
+      }
+    }
+    var chord = chordAt(step);
+    playBell(chord.arp[arpIdx % chord.arp.length], t, 0.85, 0.026);
+    arpIdx++;
+    playSleigh(t, (step % 2 === 0) ? 0.02 : 0.011);
+    if (step % 4 === 0) playBass(chord.bass, t, 1.4);
+    var pad = padAt[step];
+    if (pad) playPad(pad.chord.pad, t, pad.dur);
+  }
+
+  function schedule() {
+    if (!musicOn || !actx) return;
+    var horizon = actx.currentTime + 0.4;
+    while (loopBaseTime + schedStep * STEP < horizon) {
+      scheduleStep(schedStep % STEPS, loopBaseTime + schedStep * STEP);
+      schedStep++;
+    }
+    musicTimer = setTimeout(schedule, 60);
+  }
+
+  function startMusic() {
+    if (musicOn) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!actx) {
+      actx = new AC();
+      setupAudio(actx);
+    }
+    if (actx.state === 'suspended') actx.resume();
+    musicOn = true;
+    loopBaseTime = actx.currentTime + 0.12;
+    schedStep = 0;
+    arpIdx = 0;
+    musicBtn.textContent = '⏸ 暂停音乐';
+    musicBtn.classList.add('on');
+    schedule();
+  }
+
+  function stopMusic() {
+    musicOn = false;
+    clearTimeout(musicTimer);
+    musicBtn.textContent = '🎵 圣诞歌';
+    musicBtn.classList.remove('on');
+    if (actx) {
+      var a = actx;
+      actx = null;
+      try { a.close(); } catch (e) { /* 忽略 */ }
+    }
+  }
+
+  function chime() {
+    if (!actx || !musicOn) return;
+    var t = actx.currentTime + 0.06;
+    var seq = [[659.25, 0], [783.99, 0.09], [1046.50, 0.18], [1318.51, 0.27]];
+    for (var i = 0; i < seq.length; i++) {
+      playBell(seq[i][0], t + seq[i][1], 0.9, 0.085);
+    }
+  }
+
+  musicBtn.addEventListener('click', function () {
+    if (musicOn) stopMusic(); else startMusic();
+  });
+})();
+</script>
+</body>
+</html>
